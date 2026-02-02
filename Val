@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Alejandro 💘</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ff9acb, #ffd6e8);
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 25px;
+      text-align: center;
+      width: 320px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+      position: relative;
+    }
+
+    h1 {
+      font-size: 22px;
+      margin-bottom: 30px;
+    }
+
+    button {
+      padding: 14px 28px;
+      font-size: 18px;
+      border-radius: 25px;
+      border: none;
+      cursor: pointer;
+    }
+
+    #yes {
+      background: #ff4d88;
+      color: white;
+    }
+
+    #no {
+      background: #e0e0e0;
+      position: absolute;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Alejandro 🥰<br>Will you be my Valentine? 💘</h1>
+  <button id="yes">YES 💖</button>
+  <button id="no">No</button>
+</div>
+
+<script>
+  const noBtn = document.getElementById("no");
+  let tries = 0;
+
+  const messages = [
+    "just say yes bro",
+    "are u serious😭",
+    "so u don’t want her to be your valentine?",
+    "do you not love her?"
+  ];
+
+  function reportToYou() {
+    fetch("YOUR_FORMSPREE_URL_HERE", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        message: `Alejandro tried to click NO ${tries} times`
+      })
+    });
+  }
+
+  function dodge() {
+    tries++;
+    reportToYou();
+
+    if (tries <= messages.length) {
+      noBtn.innerText = messages[tries - 1];
+    }
+
+    const x = Math.random() * 260 - 130;
+    const y = Math.random() * 260 - 130;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+  }
+
+  noBtn.addEventListener("mouseover", dodge);
+  noBtn.addEventListener("touchstart", dodge);
+
+  document.getElementById("yes").onclick = () => {
+    document.body.innerHTML = `
+      <div style="
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+        text-align:center;
+      ">
+        <h1 style="font-size:48px;">YAY!!! 🎉💖</h1>
+        <img src="https://media.giphy.com/media/26ufdipQqU2lhNA4g/giphy.gif"
+             style="width:300px;border-radius:20px;">
+      </div>
+    `;
+  };
+</script>
+
+</body>
+</htmls>
